@@ -1,0 +1,92 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.ecommerce</groupId>
+    <artifactId>ecommerce-microservices</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>E-commerce Microservices</name>
+    <description>Parent Project for E-commerce Microservices using Spring Cloud 2024</description>
+
+    <!-- ✅ Centralized Version Management -->
+	<properties>
+		<java.version>17</java.version>
+		<spring.boot.version>3.2.5</spring.boot.version>
+		<spring-cloud.version>2023.0.1</spring-cloud.version>
+	</properties>
+
+
+	<!-- ✅ Spring Repositories (safe to include for latest versions) -->
+    <repositories>
+        <repository>
+            <id>spring-releases</id>
+            <name>Spring Releases</name>
+            <url>https://repo.spring.io/release</url>
+        </repository>
+    </repositories>
+
+	<!-- ✅ Dependency Management using BOM -->
+    <dependencyManagement>
+        <dependencies>
+			<!-- Spring Boot BOM -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+			<!-- Spring Cloud BOM -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+	<!-- ✅ Plugin Management -->
+    <build>
+        <pluginManagement>
+            <plugins>
+				<!-- Spring Boot Plugin -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring.boot.version}</version>
+                </plugin>
+                
+                <!-- Maven Compiler Plugin -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                    <configuration>
+                        <source>${java.version}</source>
+                        <target>${java.version}</target>
+                        <encoding>UTF-8</encoding>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+	<!-- ✅ Modules will be listed here -->
+    <modules>
+    <module>common</module>
+    <module>discovey-server</module>
+    <module>config-server</module>
+    <module>api-gateway</module>
+    <module>auth-service</module>
+        <module>product-service</module>
+    </modules>
+
+</project>
