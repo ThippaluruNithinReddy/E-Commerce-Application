@@ -82,7 +82,7 @@
 	<!-- ✅ Modules will be listed here -->
     <modules>
     <module>common</module>
-    <module>discovey-server</module>
+    <module>discovery-server</module>
     <module>config-server</module>
     <module>api-gateway</module>
     <module>auth-service</module>
